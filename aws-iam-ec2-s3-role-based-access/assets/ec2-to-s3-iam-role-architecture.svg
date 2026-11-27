@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06142e"/><stop offset="1" stop-color="#0b1f3d"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112e58"/><stop offset="1" stop-color="#0b1d38"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#422617"/><stop offset="1" stop-color="#201a24"/></linearGradient>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25154a"/><stop offset="1" stop-color="#101d3d"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#063e2a"/><stop offset="1" stop-color="#06271f"/></linearGradient>
+  <filter id="glowBlue" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#e9f2ff" stroke-width="1.8"/></marker>
+  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#46e39a" stroke-width="1.8"/></marker>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#f5f8ff}
+    .muted{fill:#adbed5}.small{font-size:16px}.tiny{font-size:13px}.med{font-size:20px}.label{font-size:22px;font-weight:700}.head{font-size:30px;font-weight:700}
+    .panel{fill:#0c1c35;stroke:#315784;stroke-width:2}
+    .flow{fill:none;stroke:#e9f2ff;stroke-width:4;marker-end:url(#arrow)}
+    .flowg{fill:none;stroke:#46e39a;stroke-width:4;marker-end:url(#arrowGreen)}
+  </style>
+</defs>
+<rect width="1800" height="1080" fill="url(#bg)"/>
+<!-- top title -->
+<text x="62" y="72" font-size="44" font-weight="700">AWS PRACTICAL: EC2 TO S3 USING AN IAM ROLE</text>
+<text x="65" y="113" class="med muted">Identity management • EC2 server • temporary credentials • S3 access</text>
+<rect x="1460" y="34" width="270" height="56" rx="27" fill="#21164b" stroke="#8b5cf6" stroke-width="2"/>
+<text x="1595" y="69" text-anchor="middle" font-size="19" font-weight="700" fill="#d8c5ff">HANDS-ON LAB</text>
+
+<!-- Account IAM management panel -->
+<rect x="55" y="160" width="390" height="630" rx="22" class="panel"/>
+<rect x="55" y="160" width="390" height="64" rx="22" fill="#122d55"/>
+<text x="84" y="202" class="head">IAM ACCOUNT SETUP</text>
+<text x="84" y="256" class="small muted">Managed from the AWS root account</text>
+
+<rect x="90" y="286" width="320" height="92" rx="16" fill="#102849" stroke="#4d86d5" stroke-width="2"/>
+<circle cx="135" cy="331" r="24" fill="#173c68" stroke="#8bc0ff" stroke-width="2"/>
+<circle cx="135" cy="323" r="8" fill="none" stroke="#d8e9ff" stroke-width="3"/>
+<path d="M119 348 Q135 330 151 348" fill="none" stroke="#d8e9ff" stroke-width="3"/>
+<text x="178" y="322" class="label">user1</text><text x="178" y="350" class="small muted">EC2 / server user</text>
+
+<rect x="90" y="397" width="320" height="92" rx="16" fill="#102849" stroke="#4d86d5" stroke-width="2"/>
+<circle cx="135" cy="442" r="24" fill="#173c68" stroke="#8bc0ff" stroke-width="2"/>
+<circle cx="135" cy="434" r="8" fill="none" stroke="#d8e9ff" stroke-width="3"/>
+<path d="M119 459 Q135 441 151 459" fill="none" stroke="#d8e9ff" stroke-width="3"/>
+<text x="178" y="433" class="label">user2</text><text x="178" y="461" class="small muted">Storage user</text>
+
+<rect x="90" y="515" width="320" height="92" rx="16" fill="#152347" stroke="#8c6be8" stroke-width="2"/>
+<g stroke="#d9ccff" stroke-width="3" fill="none"><circle cx="124" cy="545" r="10"/><circle cx="149" cy="545" r="10"/><path d="M107 580 Q124 553 141 580 M132 580 Q149 553 166 580"/></g>
+<text x="185" y="551" class="label">Server_team</text><text x="185" y="580" class="small muted">IAM group • includes user1</text>
+
+<rect x="90" y="635" width="320" height="115" rx="16" fill="#211b42" stroke="#9a73f1" stroke-width="2"/>
+<path d="M118 661 h35 l15 15 v54 h-50 z M153 661 v16 h15" fill="none" stroke="#d9ccff" stroke-width="3"/>
+<text x="185" y="674" class="med" font-weight="700">Custom S3 policy</text><text x="185" y="704" class="small muted">custom_policy_merlin</text>
+<text x="185" y="730" class="tiny muted">Exact actions depend on lab policy</text>
+
+<!-- arrow account management to launched server -->
+<path d="M445 450 H492 V370 H540" fill="none" stroke="#8bbcff" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrow)"/>
+<text x="462" y="340" class="tiny muted">user1 launches</text>
+<text x="462" y="359" class="tiny muted">EC2</text>
+
+<!-- AWS Cloud boundary -->
+<rect x="510" y="160" width="1235" height="630" rx="28" fill="none" stroke="#4ca5ff" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="545" y="203" class="head" fill="#81c8ff">AWS CLOUD</text>
+
+<!-- EC2 -->
+<rect x="550" y="260" width="335" height="290" rx="22" fill="url(#orange)" stroke="#ff982e" stroke-width="3"/>
+<text x="717" y="306" text-anchor="middle" font-size="21" fill="#ffc37f" font-weight="700">COMPUTE</text>
+<!-- ec2 icon stacked bars -->
+<g transform="translate(665 330)">
+ <path d="M0 20 L48 0 L96 20 L48 42 Z" fill="#ff9b35"/><path d="M0 20 L48 42 L48 96 L0 74 Z" fill="#d66c19"/><path d="M48 42 L96 20 L96 74 L48 96 Z" fill="#f48621"/>
+ <path d="M-14 28 L-14 82 L-5 88 L-5 25 Z M-28 35 L-28 75 L-20 80 L-20 31 Z" fill="#c75b18"/>
+</g>
+<text x="717" y="470" text-anchor="middle" class="label">Amazon EC2</text>
+<text x="717" y="503" text-anchor="middle" class="med">user_server_Merlin</text>
+<text x="717" y="531" text-anchor="middle" class="small muted">Amazon Linux 2023 • t3.micro</text>
+
+<!-- Role association mini-card inside instance -->
+<rect x="585" y="568" width="265" height="82" rx="14" fill="#231b2a" stroke="#ffb36a" stroke-width="2"/>
+<text x="717" y="599" text-anchor="middle" class="med" font-weight="700" fill="#ffca93">Attached IAM Role</text>
+<text x="717" y="628" text-anchor="middle" class="small">Custom_EC2_to_S3</text>
+
+<!-- Role panel -->
+<rect x="1010" y="260" width="350" height="290" rx="22" fill="url(#purple)" stroke="#9a63ff" stroke-width="3"/>
+<text x="1185" y="306" text-anchor="middle" font-size="21" fill="#d6bdff" font-weight="700">IDENTITY &amp; ACCESS</text>
+<!-- role shield icon -->
+<path d="M1157 337 L1213 337 L1213 389 Q1185 418 1157 389 Z" fill="#231a4d" stroke="#cfadff" stroke-width="3"/>
+<path d="M1171 371 L1182 382 L1200 359" fill="none" stroke="#52e2a0" stroke-width="6"/>
+<text x="1185" y="448" text-anchor="middle" class="label">IAM Role</text>
+<text x="1185" y="481" text-anchor="middle" class="med">Custom_EC2_to_S3</text>
+<rect x="1040" y="500" width="290" height="34" rx="12" fill="#162c4d" stroke="#69a9ff" stroke-width="2"/>
+<text x="1185" y="523" text-anchor="middle" class="small">AmazonS3FullAccess</text>
+
+<!-- S3 -->
+<rect x="1480" y="300" width="220" height="235" rx="22" fill="url(#green)" stroke="#32d58a" stroke-width="3"/>
+<!-- bucket icon -->
+<ellipse cx="1590" cy="365" rx="53" ry="17" fill="#a7efc4" stroke="#44dd98" stroke-width="4"/>
+<path d="M1537 365 L1548 433 Q1590 465 1632 433 L1643 365" fill="#155b40" stroke="#44dd98" stroke-width="4"/>
+<path d="M1552 384 Q1590 406 1628 384" fill="none" stroke="#b5f5ce" stroke-width="3"/>
+<text x="1590" y="491" text-anchor="middle" class="label">Amazon S3</text>
+<text x="1590" y="520" text-anchor="middle" class="small muted">Existing bucket(s)</text>
+
+<!-- Flow arrows -->
+<path d="M885 400 H1000" class="flow"/>
+<circle cx="940" cy="365" r="20" fill="#ffac42"/><text x="940" y="372" text-anchor="middle" font-size="20" font-weight="700" fill="#1a2235">1</text>
+<text x="942" y="442" text-anchor="middle" class="small">Assume role</text>
+<text x="942" y="465" text-anchor="middle" class="tiny muted">temporary credentials</text>
+
+<path d="M1360 400 H1468" class="flowg"/>
+<circle cx="1414" cy="365" r="20" fill="#ffac42"/><text x="1414" y="372" text-anchor="middle" font-size="20" font-weight="700" fill="#1a2235">2</text>
+<text x="1415" y="442" text-anchor="middle" class="small">Authorized S3 request</text>
+<text x="1415" y="465" text-anchor="middle" class="tiny muted">AWS CLI / S3 API</text>
+
+<!-- Bottom in cloud: command verify result -->
+<rect x="760" y="685" width="620" height="65" rx="16" fill="#073c2e" stroke="#36d58a" stroke-width="2"/>
+<circle cx="800" cy="717" r="20" fill="#20b56c"/>
+<path d="M789 717 L797 725 L813 708" fill="none" stroke="#fff" stroke-width="5"/>
+<text x="840" y="712" class="med" font-weight="700">3. Verification from EC2</text>
+<text x="840" y="738" class="small muted">aws s3 ls  →  available bucket list returned</text>
+
+<!-- return path from S3 to verification -->
+<path d="M1590 535 V715 H1390" fill="none" stroke="#46e39a" stroke-width="3" marker-end="url(#arrowGreen)"/>
+<path d="M760 717 H700 V650" fill="none" stroke="#46e39a" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+<!-- flow summary and takeaway bottom -->
+<rect x="55" y="830" width="1100" height="190" rx="22" fill="#0c1c35" stroke="#3c6598" stroke-width="2"/>
+<text x="88" y="878" class="head">FLOW SUMMARY</text>
+<g font-size="18" font-weight="700">
+  <rect x="88" y="912" width="150" height="72" rx="14" fill="#2b1b5a" stroke="#966bff" stroke-width="2"/>
+  <text x="163" y="941" text-anchor="middle">1. IAM users</text><text x="163" y="967" text-anchor="middle">and group</text>
+  <path d="M240 948 h22" stroke="#cad9eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="268" y="912" width="155" height="72" rx="14" fill="#163e70" stroke="#418cff" stroke-width="2"/>
+  <text x="345" y="941" text-anchor="middle">2. Custom</text><text x="345" y="967" text-anchor="middle">S3 policy</text>
+  <path d="M425 948 h22" stroke="#cad9eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="453" y="912" width="150" height="72" rx="14" fill="#4a2c14" stroke="#ff9b35" stroke-width="2"/>
+  <text x="528" y="941" text-anchor="middle">3. Launch</text><text x="528" y="967" text-anchor="middle">EC2 instance</text>
+  <path d="M605 948 h22" stroke="#cad9eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="633" y="912" width="160" height="72" rx="14" fill="#2b1b5a" stroke="#966bff" stroke-width="2"/>
+  <text x="713" y="941" text-anchor="middle">4. Create IAM</text><text x="713" y="967" text-anchor="middle">Role for EC2</text>
+  <path d="M795 948 h22" stroke="#cad9eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="823" y="912" width="145" height="72" rx="14" fill="#2b1b5a" stroke="#966bff" stroke-width="2"/>
+  <text x="895" y="941" text-anchor="middle">5. Attach</text><text x="895" y="967" text-anchor="middle">role to EC2</text>
+  <path d="M970 948 h22" stroke="#cad9eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="998" y="912" width="130" height="72" rx="14" fill="#064a32" stroke="#35d68d" stroke-width="2"/>
+  <text x="1063" y="941" text-anchor="middle">6. Access</text><text x="1063" y="967" text-anchor="middle">S3 from EC2</text>
+</g>
+
+<rect x="1185" y="830" width="560" height="190" rx="22" fill="#0c1c35" stroke="#3c6598" stroke-width="2"/>
+<text x="1220" y="878" class="head">KEY TAKEAWAY</text>
+<text x="1220" y="923" class="med">IAM Role gives EC2 temporary credentials</text>
+<text x="1220" y="955" class="med">to make authorized S3 requests.</text>
+<text x="1220" y="990" class="small muted">No long-term access keys stored on the instance.</text>
+<text x="60" y="1055" class="tiny muted">Lab values taken from the practical record. The S3 managed policy shown is broad; use least-privilege permissions in real workloads.</text>
+</svg>
